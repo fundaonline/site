@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funda | Capas e Acessórios</title>
+
+    <!-- Fonte minimalista -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #050509;
+            --bg-elevated: #080810;
+            --accent: #ff3fff;
+            --accent-soft: rgba(255, 63, 255, 0.08);
+            --text-main: #f5f5f7;
+            --text-soft: #a2a2ac;
+            --border-soft: rgba(255, 255, 255, 0.08);
+            --radius-lg: 24px;
+            --radius-sm: 999px;
+            --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+            --transition-fast: 0.2s ease-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* HEADER */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(5, 5, 9, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .nav {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .logo-symbol {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: rgba(255, 14, 255, 0.1);;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 26px rgba(255, 63, 255, 0.1);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.05rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.1rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            letter-spacing: 0.14em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: var(--text-soft);
+            padding-bottom: 0.2rem;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width var(--transition-fast);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            font-size: 0.75rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            background: linear-gradient(120deg, rgba(255, 63, 255, 0.08), rgba(255, 63, 255, 0.0));
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-cta span.dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background-color: var(--accent);
+            box-shadow: 0 0 16px rgba(255, 63, 255, 0.8);
+        }
+
+        /* LAYOUT BASE */
+
+        main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 6.5rem 1.5rem 4rem;
+        }
+
+        section {
+            margin-bottom: 5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+        }
+
+        .section-header p {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            max-width: 320px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: calc(100vh - 6.5rem);
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-text h2 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--accent);
+            letter-spacing: 0.22em;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.4rem, 4vw, 3.3rem);
+            line-height: 1.05;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text p {
+            font-size: 0.95rem;
+            color: var(--text-soft);
+            max-width: 420px;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .btn-primary,
+        .btn-ghost {
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1.6rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: none;
+            color: var(--text-main);
+        }
+
+        .btn-primary {
+            background: linear-gradient(115deg, var(--accent), #ff71ff);
+            box-shadow: 0 12px 30px rgba(255, 63, 255, 0.45);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 40px rgba(255, 63, 255, 0.65);
+        }
+
+        .btn-ghost {
+            border-color: var(--border-soft);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-soft);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+            background: var(--accent-soft);
+            transform: translateY(-1px);
+        }
+
+        .hero-note {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+        }
+
+        .hero-note span {
+            color: var(--accent);
+        }
+
+        .hero-media {
+            position: relative;
+        }
+
+        .hero-card {
+            background: radial-gradient(circle at 0 0, rgba(255, 63, 255, 0.25), transparent 55%),
+                        radial-gradient(circle at 100% 100%, rgba(255, 63, 255, 0.3), transparent 50%),
+                        var(--bg-elevated);
+            border-radius: 34px;
+            padding: 2.2rem 2rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.4rem;
+        }
+
+        .hero-product-tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
+
+        .hero-image-wrap {
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 3 / 5;
+            border-radius: 32px;
+            background: radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.12), transparent 55%),
+                        radial-gradient(circle at 80% 100%, rgba(255, 63, 255, 0.35), transparent 60%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: translateY(6px);
+        }
+
+        .hero-label {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+        }
+
+        /* GRID DE PRODUTOS */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.8rem;
+        }
+
+        .product-card {
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            padding: 1.4rem 1.4rem 1.3rem;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
+            border-color: rgba(255, 63, 255, 0.5);
+            background: radial-gradient(circle at 0 0, rgba(255, 63, 255, 0.12), var(--bg-elevated));
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 18px;
+            background: radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.06), transparent 55%),
+                        radial-gradient(circle at 100% 100%, rgba(255, 63, 255, 0.22), transparent 55%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        .product-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-info p {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+        }
+
+        .product-tag {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: var(--accent);
+            margin-bottom: 0.2rem;
+        }
+
+        /* SEÇÃO SERVIÇOS */
+
+        .service-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 2.6rem;
+            align-items: center;
+        }
+
+        .service-card {
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            padding: 1.8rem 1.7rem;
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-bottom: 1.2rem;
+        }
+
+        .service-list {
+            list-style: none;
+            display: grid;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-list li::before {
+            content: "• ";
+            color: var(--accent);
+            margin-right: 0.25rem;
+        }
+
+        .service-note {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+        }
+
+        .service-media {
+            border-radius: 28px;
+            padding: 1.8rem;
+            background: radial-gradient(circle at 0 0, rgba(255, 63, 255, 0.24), transparent 55%),
+                        radial-gradient(circle at 100% 100%, rgba(255, 63, 255, 0.32), transparent 55%),
+                        var(--bg-elevated);
+            border: 1px solid var(--border-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .service-media span {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            letter-spacing: 0.16em;
+        }
+
+        .service-image-wrap {
+            width: 100%;
+            max-width: 240px;
+            aspect-ratio: 9 / 16;
+            border-radius: 26px;
+            background: radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.1), transparent 55%),
+                        radial-gradient(circle at 90% 100%, rgba(255, 63, 255, 0.4), transparent 55%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .service-image-wrap img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        /* SEÇÃO CONTATO */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 2.4rem;
+        }
+
+        .contact-card {
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            padding: 1.7rem 1.6rem;
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-card p {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-bottom: 1.4rem;
+        }
+
+        .contact-list {
+            list-style: none;
+            display: grid;
+            gap: 0.9rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--text-soft);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding-bottom: 0.15rem;
+            border-bottom: 1px solid transparent;
+            transition: border-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+            border-color: rgba(255, 63, 255, 0.6);
+        }
+
+        .contact-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.7rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .contact-addon {
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            padding: 1.6rem 1.5rem;
+            border: 1px dashed var(--border-soft);
+            font-size: 0.85rem;
+            color: var(--text-soft);
+        }
+
+        .contact-addon strong {
+            color: var(--text-main);
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border-soft);
+            padding: 1.4rem 1.5rem 1.8rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-soft);
+        }
+
+        footer span {
+            color: var(--accent);
+        }
+
+        /* RESPONSIVO */
+
+        @media (max-width: 900px) {
+            .nav {
+                padding-inline: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            main {
+                padding-inline: 1.1rem;
+            }
+
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2.5rem;
+            }
+
+            .hero-media {
+                order: -1;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .service-layout,
+            .contact-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .product-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-card {
+                padding-inline: 1.6rem;
+            }
+
+            .hero-image-wrap {
+                max-width: 220px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary,
+            .btn-ghost {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav">
+            <div class="logo-area">
+                <div class="logo-symbol"><img src="Simbolo Fundo transparente.png" alt=""></div>
+                <div class="logo-text">
+                    <h1>FUNDA</h1>
+                    <span>Conserto & Acessórios</span>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="#inicio">Início</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#servicos">Conserto</a>
+                <a href="#contato">Contato</a>
+                <a href="https://www.instagram.com/funda_online_unai/" class="nav-cta">
+                    <span class="dot"></span> Instagram
+                </a>
+            </div>
+
+            <!-- Em telas pequenas, só o logo e o site limpo mesmo -->
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-text">
+                <h2>Capas & acessórios</h2>
+                <h1>Proteção e estilo<br>para o seu celular.</h1>
+                <p>
+                    Capinhas, películas e gadgets selecionados para deixar o seu aparelho
+                    bonito, protegido e com a sua cara. E, se precisar, a gente conserta também.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#produtos" class="btn-primary">
+                        Ver produtos
+                    </a>
+                    <a href="https://www.instagram.com/funda_online_unai/" class="btn-ghost">
+                        Falar no Instagram
+                    </a>
+                </div>
+
+                <p class="hero-note">
+                    <span>Sem compra pelo site.</span> Aqui você só conhece os produtos
+                    e fala direto com a loja.
+                </p>
+            </div>
+
+            <div class="hero-media">
+                <div class="hero-card">
+                    <div class="hero-product-tag">Destaque da semana</div>
+                    <div class="hero-image-wrap">
+                        <img src="Capas.png" alt="Capinha de celular em destaque">
+                    </div>
+                    <div class="hero-label">
+                        Capinhas em várias cores, modelos e texturas para combinar com você.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUTOS -->
+        <section id="produtos">
+            <div class="section-header">
+                <h2>Produtos</h2>
+                <p>
+                    Uma seleção de acessórios para o dia a dia: capinhas, películas, fones,
+                    carregadores, radinhos e outros gadgets.
+                </p>
+            </div>
+
+            <div class="product-grid">
+                <!-- Capinhas -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="Capas.png" alt="Capinhas de celular">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-tag">Capinhas</div>
+                        <h3>Capas para todos os estilos</h3>
+                        <p>
+                            Modelos simples, coloridos, transparentes, reforçados
+                            e com diferentes texturas para o seu celular.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Películas (usando acessórios como imagem mais neutra) -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="pelicula.png" alt="Películas e acessórios para celular">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-tag">Películas</div>
+                        <h3>Proteção para a tela</h3>
+                        <p>
+                            Películas para proteger o visor contra riscos e quedas
+                            do dia a dia, mantendo a tela bonita por mais tempo.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Fones -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="fone.png" alt="Fones de ouvido para celular">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-tag">Fones</div>
+                        <h3>Áudio para música e chamadas</h3>
+                        <p>
+                            Fones para ouvir música, atender ligações e acompanhar
+                            vídeos com mais conforto e qualidade.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Carregadores -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="carregador.png" alt="Carregadores e cabos para celular">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-tag">Carregadores</div>
+                        <h3>Energia sempre por perto</h3>
+                        <p>
+                            Carregadores e cabos para você não ficar sem bateria
+                            na hora que mais precisa do seu celular.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Rádios / Gadgets -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="radio.png" alt="Radinho e gadgets para o dia a dia">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-tag">Gadgets</div>
+                        <h3>Radinhos e outras novidades</h3>
+                        <p>
+                            Acessórios extras para complementar o seu dia a dia:
+                            radinhos, caixinhas e outros itens práticos.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Acessórios gerais -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="acessórios.png" alt="Vários acessórios para celular">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-tag">Acessórios</div>
+                        <h3>Detalhes que fazem diferença</h3>
+                        <p>
+                            Outros acessórios que ajudam a proteger, organizar ou
+                            deixar o seu celular mais funcional.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SERVIÇOS DE CONSERTO -->
+        <section id="servicos">
+            <div class="section-header">
+                <h2>Conserto</h2>
+                <p>
+                    Além dos acessórios, também fazemos manutenção e conserto
+                    de celulares, com atendimento direto e simples.
+                </p>
+            </div>
+
+            <div class="service-layout">
+                <div class="service-card">
+                    <h3>Conserto de celulares</h3>
+                    <p>
+                        Se o aparelho caiu, trincou a tela ou está com algum defeito,
+                        você pode trazer até a loja para avaliação.
+                    </p>
+
+                    <ul class="service-list">
+                        <li>Troca de tela</li>
+                        <li>Avaliação de placa e funcionamento</li>
+                        <li>Ajustes em botões e conectores</li>
+                        <li>Orientação simples sobre cuidado com o aparelho</li>
+                    </ul>
+
+                    <a href="https://www.instagram.com/funda_online_unai/" class="btn-primary">
+                        Agendar pelo Instagram
+                    </a>
+
+                    <p class="service-note">
+                        Não vendemos celulares, apenas acessórios e serviço de conserto.
+                    </p>
+                </div>
+
+                <div class="service-media">
+                    <span>Antes do conserto</span>
+                    <div class="service-image-wrap">
+                        <img src="celular quebrado.png" alt="Celular com tela quebrada">
+                    </div>
+                    <span>Você traz o aparelho, a gente cuida do resto.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato">
+            <div class="section-header">
+                <h2>Contato</h2>
+                <p>
+                    Use o Instagram ou veja o endereço para chegar até a loja.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Como falar com a loja</h3>
+                    <p>
+                        Você escolhe a forma mais prática para entrar em contato
+                        ou tirar dúvidas sobre produtos e consertos.
+                    </p>
+
+                    <ul class="contact-list">
+                        <li>
+                            <div class="contact-label">Instagram</div>
+                            <a href="https://www.instagram.com/funda_online_unai/" class="contact-link">
+                                @funda_online_unai
+                            </a>
+                        </li>
+                        <li>
+                            <div class="contact-label">Endereço</div>
+                            <a href="https://goo.gl/maps/PMxLa8a7ay7rwEWa6" class="contact-link">
+                                Ver no mapa
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div style="margin-top:1.5rem;">
+                        <span class="contact-tag">Atendimento presencial</span>
+                    </div>
+                </div>
+
+                <div class="contact-addon">
+                    <strong>Site de vitrine apenas.</strong><br><br>
+                    Aqui você pode ver um pouco dos produtos, entender o que a loja oferece
+                    e usar os links para falar direto com a Funda.  
+                    Nada de cadastro, carrinho ou pagamento online — tudo simples e direto.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © <span>Funda</span> · Conserto & Acessórios para celulares
+    </footer>
+
+</body>
+</html>
